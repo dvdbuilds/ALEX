@@ -1,0 +1,16 @@
+# Python junk
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets
+.env
+
+# Big AI model files - leading slash means ONLY the top-level folder,
+# so src/alex/models/ (your code) still gets uploaded
+/models/
+
+# Data and logs
+/data/
+/logs/
+*.db
