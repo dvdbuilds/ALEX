@@ -1,4 +1,5 @@
 def think(message):
+    message = message.lower().strip("? ! . ,")
     if message == "hi":
         return "Hello, how are you?"
     elif message == "who are you":
@@ -8,7 +9,7 @@ def think(message):
 
 print("ALEX is online. Type 'bye' to quit.")
 while True:
-    message =  input("You: ")
+    message =  input("You: ").lower().strip("? ! . ,")
     if message == "bye":
         break
     reply = think(message)
