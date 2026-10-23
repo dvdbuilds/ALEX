@@ -6,11 +6,12 @@ def think(message):
     else:
         return "I don’t know that one yet."
 
-reply = think("hi")
-print("ALEX:", reply)
+print("ALEX is online. Type 'bye' to quit.")
+while True:
+    message =  input("You: ")
+    if message == "bye":
+        break
+    reply = think(message)
+    print("ALEX: ", reply)
 
-reply = think("who are you")
-print("ALEX:", reply)
-
-reply = think("what's the weather")
-print("ALEX:", reply)
+print("ALEX: Later!.")
