@@ -62,7 +62,7 @@ def think(message):
                     if is_allowed(name, arguments):
                         result = run_tool(name, arguments)
                     else:
-                        result = "Dave did not allow this action."
+                        result = "Blocked by ALEX's safety rules. Tell Dave this action was blocked."
                     print("   [tool]", name, arguments, "->", result)
                     history.append({"role": "tool", "tool_call_id": call["id"], "content": str(result)})
 

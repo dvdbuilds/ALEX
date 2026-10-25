@@ -1,14 +1,12 @@
-from tools.maths import calculate, CALCULATE_TOOL
 from tools.notes import save_note, SAVE_NOTE_TOOL
+from mcp_bridge import load_mcp_tools, call_mcp_tool, TOOL_OWNERS
 
-TOOLS = [CALCULATE_TOOL, SAVE_NOTE_TOOL]
+TOOLS = [SAVE_NOTE_TOOL] + load_mcp_tools()
 
 
 def run_tool(name, arguments):
-    if name == "calculate":
-        return calculate(arguments["a"], arguments["b"], arguments["operation"])
-    elif name == "save_note":
+    if name == "save_note":
         return save_note(arguments["text"])
+    elif name in TOOL_OWNERS:
+        return call_mcp_tool(name, arguments)
     return "Error: unknown tool " + name
-
-    
