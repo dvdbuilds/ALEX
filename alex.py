@@ -2,6 +2,7 @@ import json
 import os
 import requests
 from tools.registry import TOOLS, run_tool
+from safety import is_allowed
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 HISTORY_FILE = "data/history.json"
@@ -58,7 +59,10 @@ def think(message):
                 for call in answer["tool_calls"]:
                     name = call["function"]["name"]
                     arguments = json.loads(call["function"]["arguments"])
-                    result = run_tool(name, arguments)
+                    if is_allowed(name, arguments):
+                        result = run_tool(name, arguments)
+                    else:
+                        result = "Dave did not allow this action."
                     print("   [tool]", name, arguments, "->", result)
                     history.append({"role": "tool", "tool_call_id": call["id"], "content": str(result)})
 
