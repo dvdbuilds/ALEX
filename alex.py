@@ -34,11 +34,15 @@ history = load_history()
 
 def think(message):
     history.append({"role": "user", "content": message})
-
     letter = {"messages": [{"role": "system", "content": IDENTITY}] + history}
-    response = requests.post(URL, json=letter, timeout=120)
-    data = response.json()
-    reply = data["choices"][0]["message"]["content"]
+
+    try:
+        response = requests.post(URL, json=letter, timeout=120)
+        data = response.json()
+        reply = data["choices"][0]["message"]["content"]
+    except requests.exceptions.RequestException:
+        history.pop()
+        return "My brain isn't responding. Is the server running?"
 
     history.append({"role": "assistant", "content": reply})
     save_history()
