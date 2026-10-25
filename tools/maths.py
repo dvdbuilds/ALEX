@@ -11,3 +11,24 @@ def calculate(a, b, operation):
         return a / b
     else:
         return "Error: unknown operation " + operation
+
+CALCULATE_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "calculate",
+        "description": "Do exact arithmetic on two numbers. Use this for any maths instead of calculating in your head.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "a": {"type": "number", "description": "The first number"},
+                "b": {"type": "number", "description": "The second number"},
+                "operation": {
+                    "type": "string",
+                    "enum": ["add", "subtract", "multiply", "divide"],
+                    "description": "What to do with the two numbers",
+                },
+            },
+            "required": ["a", "b", "operation"],
+        },
+    },
+}

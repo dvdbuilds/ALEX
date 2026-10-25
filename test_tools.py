@@ -1,6 +1,7 @@
-from tools.maths import calculate
+import json
+from tools.registry import run_tool
 
-print(calculate(4821, 2309, "multiply"))
-print(calculate(10, 3, "subtract"))
-print(calculate(10, 0, "divide"))
-print(calculate(10, 2, "banana"))
+order = '{"a":4821,"b":2309,"operation":"multiply"}'   # exactly what the brain sent
+
+print(run_tool("calculate", json.loads(order)))
+print(run_tool("delete_everything", {}))
