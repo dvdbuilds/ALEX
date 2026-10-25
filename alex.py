@@ -4,6 +4,7 @@ import requests
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 HISTORY_FILE = "data/history.json"
+MAX_MESSAGES = 40
 
 
 IDENTITY_FILE = "identity.md"
@@ -34,7 +35,7 @@ history = load_history()
 
 def think(message):
     history.append({"role": "user", "content": message})
-    letter = {"messages": [{"role": "system", "content": IDENTITY}] + history}
+    letter = {"messages": [{"role": "system", "content": IDENTITY}] + history[-MAX_MESSAGES:]}
 
     try:
         response = requests.post(URL, json=letter, timeout=120)
