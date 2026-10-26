@@ -36,22 +36,23 @@ history = load_history()
 
 
 
-def ask_brain():
+def ask_brain(deep):
     letter = {
         "messages": [{"role": "system", "content": IDENTITY}] + history[-MAX_MESSAGES:],
         "tools": TOOLS,
+        "chat_template_kwargs": {"enable_thinking": deep},
     }
     response = requests.post(URL, json=letter, timeout=120)
     return response.json()["choices"][0]["message"]
 
 
-def think(message):
+def think(message, deep=True):
     start = len(history)
     history.append({"role": "user", "content": message})
 
     try:
         for attempt in range(MAX_TOOL_ROUNDS):
-            answer = ask_brain()
+            answer = ask_brain(deep)
 
             if answer.get("tool_calls"):
                 history.append({"role": "assistant", "content": "", "tool_calls": answer["tool_calls"]})
@@ -68,7 +69,7 @@ def think(message):
 
                 continue
 
-            reply = answer["content"]
+            reply = answer["content"].split("</think>")[-1].strip()
             history.append({"role": "assistant", "content": reply})
             save_history()
             return reply
@@ -86,7 +87,12 @@ while True:
     message =  input("You: ")
     if message.lower().strip("? ! . ,")== "bye":
         break
-    reply = think(message)
+    deep = True
+    if message.lower().startswith("fast:"):
+        deep = False
+        message = message[5:].strip()
+    reply = think(message, deep)
+
     print("ALEX: ", reply)
 
 print("ALEX: Later!.")
