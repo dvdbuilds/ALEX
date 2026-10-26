@@ -1,25 +1,19 @@
-import sounddevice as sd
-from kokoro import KPipeline
+import requests
 
-VOICE = "bm_daniel"
-SAMPLE_RATE = 24000   # Kokoro makes 24,000 sound measurements per second
-
-pipeline = KPipeline(lang_code=VOICE[0])
+VOICE_URL = "http://127.0.0.1:8090/speak"
 
 EMOJI_SOUNDS = {
-    "😂": "haha",
-    "🤣": "hahaha",
-    "😅": "heh",
-    "😭": "nah",
+    "😂": "[laugh]",
+    "🤣": "[laugh]",
+    "😅": "[chuckle]",
+    "😭": "[sigh]",
 }
 
 
 def for_speech(text):
     text = text.replace("*", "").replace("#", "")
-
     for emoji, sound in EMOJI_SOUNDS.items():
         text = text.replace(emoji, sound)
-
     clean = ""
     for character in text:
         if ord(character) < 9000:
@@ -29,6 +23,9 @@ def for_speech(text):
 
 def speak(text):
     text = for_speech(text)
-    for graphemes, phonemes, audio in pipeline(text, voice=VOICE, speed=1.1):
-        sd.play(audio, SAMPLE_RATE)
-        sd.wait()
+    if not text.strip():
+        return
+    try:
+        requests.post(VOICE_URL, json={"text": text}, timeout=300)
+    except requests.exceptions.RequestException:
+        print("   [voice server isn't running]")
