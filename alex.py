@@ -4,6 +4,7 @@ import requests
 from tools.registry import TOOLS, run_tool
 from safety import is_allowed
 from memory import trim_history
+from memory import facts_as_text
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 HISTORY_FILE = "data/history.json"
@@ -39,11 +40,12 @@ history = load_history()
 
 def ask_brain(deep):
     letter = {
-        "messages": [{"role": "system", "content": IDENTITY}] + trim_history(history, MAX_HISTORY_CHARS),
+        "messages": [{"role": "system", "content": IDENTITY + facts_as_text()}] + trim_history(history, MAX_HISTORY_CHARS),
         "tools": TOOLS,
         "chat_template_kwargs": {"enable_thinking": deep},
     }
     response = requests.post(URL, json=letter, timeout=120)
+    print("   [debug] sending", len(letter["messages"]), "messages")
     return response.json()["choices"][0]["message"]
 
 
