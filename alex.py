@@ -3,10 +3,11 @@ import os
 import requests
 from tools.registry import TOOLS, run_tool
 from safety import is_allowed
+from memory import trim_history
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 HISTORY_FILE = "data/history.json"
-MAX_MESSAGES = 40
+MAX_HISTORY_CHARS = 40000
 MAX_TOOL_ROUNDS = 5
 
 
@@ -38,7 +39,7 @@ history = load_history()
 
 def ask_brain(deep):
     letter = {
-        "messages": [{"role": "system", "content": IDENTITY}] + history[-MAX_MESSAGES:],
+        "messages": [{"role": "system", "content": IDENTITY}] + trim_history(history, MAX_HISTORY_CHARS),
         "tools": TOOLS,
         "chat_template_kwargs": {"enable_thinking": deep},
     }
