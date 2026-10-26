@@ -5,6 +5,10 @@ from tools.registry import TOOLS, run_tool
 from safety import is_allowed
 from memory import trim_history
 from memory import facts_as_text
+from ears import listen
+from mouth import speak
+
+
 
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 HISTORY_FILE = "data/history.json"
@@ -45,7 +49,6 @@ def ask_brain(deep):
         "chat_template_kwargs": {"enable_thinking": deep},
     }
     response = requests.post(URL, json=letter, timeout=120)
-    print("   [debug] sending", len(letter["messages"]), "messages")
     return response.json()["choices"][0]["message"]
 
 
@@ -85,17 +88,34 @@ def think(message, deep=True):
     return "I got stuck in a tool loop, so I stopped."
    
 
-print("ALEX is online. Type 'bye' to quit.")
+VOICE_MODE = input("   voice mode? (y/n): ")
+
+print("ALEX is online. Say or type 'bye' to quit.")
+
 while True:
-    message =  input("You: ")
-    if message.lower().strip("? ! . ,")== "bye":
+    if VOICE_MODE:
+        message = listen()
+        print("You:", message)
+    else:
+        message = input("You: ")
+
+    if not message:
+        continue
+
+    if message.lower().strip(" ?!.,") == "bye":
         break
+
     deep = True
     if message.lower().startswith("fast:"):
         deep = False
         message = message[5:].strip()
+
     reply = think(message, deep)
+    print("ALEX:", reply)
 
-    print("ALEX: ", reply)
+    if VOICE_MODE:
+        speak(reply)
 
-print("ALEX: Later!.")
+print("ALEX: Later.")
+if VOICE_MODE:
+    speak("Later.")
