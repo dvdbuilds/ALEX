@@ -4,6 +4,7 @@ from mcp.client.stdio import stdio_client
 
 MCP_SERVERS = {
     "calculator": StdioServerParameters(command="python", args=["mcp_servers/calculator_server.py"]),
+    "fetch": StdioServerParameters(command="uvx", args=["mcp-server-fetch"]),
 }
 
 TOOL_OWNERS = {}   # which server owns which tool, e.g. {"evaluate": "calculator"}

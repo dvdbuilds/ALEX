@@ -2,6 +2,7 @@ PERMISSIONS = {
     "calculate": "auto",
     "save_note": "ask",
     "evaluate": "auto",
+    "fetch": "ask",
 }
 
 
